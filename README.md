@@ -6,6 +6,9 @@ Brick lets you "brick" your phone - blocking apps you choose for a set period. T
 
 ---
 
+> [!WARNING]
+> Brick is not available on testflight, or the App Store. While I do have a paid Apple Developer License, I am not interested in putting this app on the App Store currently. I may do this in the future, I may not. If you are interested in using this app for free on the App Store, please open an issue. If enough issues are made, I will put the effort in.
+
 ## How It Works
 
 ### 1. Create Blocking Profiles
