@@ -1,0 +1,79 @@
+name: Brick
+options:
+  bundleIdPrefix: dev.alexng
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "M9VT4RTT9Z"
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  Brick:
+    type: application
+    platform: iOS
+    sources:
+      - path: Brick
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.alexng.brick
+        INFOPLIST_FILE: Brick/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Brick/Brick.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: false
+    entitlements:
+      path: Brick/Brick.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+    dependencies:
+      - target: BrickMonitor
+        embed: true
+
+  BrickMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BrickMonitor
+        excludes:
+          - "**/.DS_Store"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.alexng.brick.BrickMonitor
+        INFOPLIST_FILE: BrickMonitor/Info.plist
+        CODE_SIGN_ENTITLEMENTS: BrickMonitor/BrickMonitor.entitlements
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: true
+    entitlements:
+      path: BrickMonitor/BrickMonitor.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+
+schemes:
+  Brick:
+    build:
+      targets:
+        Brick: all
+        BrickMonitor: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
